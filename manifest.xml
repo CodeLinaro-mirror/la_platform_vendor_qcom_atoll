@@ -219,7 +219,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <hal format="hidl">
         <name>android.hardware.power</name>
         <transport>hwbinder</transport>
-        <version>1.0</version>
+        <version>1.2</version>
         <interface>
             <name>IPower</name>
             <instance>default</instance>
@@ -878,6 +878,15 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <name>IObjectTracker</name>
             <instance>objectTracker</instance>
         </interface>
+    </hal>
+    <hal format="hidl">
+         <name>vendor.qti.power.pasrmanager</name>
+         <transport>hwbinder</transport>
+         <version>1.0</version>
+         <interface>
+             <name>IPasrManager</name>
+             <instance>default</instance>
+         </interface>
     </hal>
     <!-- CVP hal services  -->
     <hal format="hidl">
