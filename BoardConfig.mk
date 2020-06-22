@@ -40,6 +40,8 @@ BOARD_USE_LEGACY_UI := true
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := true
 
+SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
+
 ifeq ($(ENABLE_AB), true)
 # Defines for enabling A/B builds
 AB_OTA_UPDATER := true
@@ -85,7 +87,11 @@ BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 else
 # Define the Dynamic Partition sizes and groups
     ifeq ($(ENABLE_AB), true)
-        BOARD_SUPER_PARTITION_SIZE := 12884901888
+        ifeq ($(ENABLE_VIRTUAL_AB), true)
+            BOARD_SUPER_PARTITION_SIZE := 6442450944
+        else
+            BOARD_SUPER_PARTITION_SIZE := 12884901888
+        endif
         TARGET_RECOVERY_FSTAB := device/qcom/atoll/recovery_AB_dynamic_partition.fstab
     else
         BOARD_SUPER_PARTITION_SIZE := 6442450944
@@ -177,6 +183,8 @@ ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     endif
 endif
 
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+
 BOARD_VENDOR_KERNEL_MODULES += $(shell ls $(KERNEL_MODULES_OUT)/*.ko)
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
@@ -247,9 +255,6 @@ USE_SENSOR_MULTI_HAL := true
 #Add non-hlos files to ota packages
 ADD_RADIO_FILES := true
 
-#Enable LM
-TARGET_USES_LM := true
-
 # Enable QG user space
 PMIC_QG_SUPPORT := true
 
@@ -277,6 +282,7 @@ BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED SDCLANG_CONFIG_AOSP
 BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
+BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
 
 #################################################################################
 # This is the End of BoardConfig.mk file.
@@ -286,4 +292,4 @@ BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
 #################################################################################
-include device/qcom/sepolicy/SEPolicy.mk
+include device/qcom/sepolicy_vndr/SEPolicy.mk
