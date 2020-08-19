@@ -40,8 +40,6 @@ BOARD_USE_LEGACY_UI := true
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := true
 
-SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
-
 ifeq ($(ENABLE_AB), true)
 # Defines for enabling A/B builds
 AB_OTA_UPDATER := true
@@ -271,7 +269,7 @@ endif
 
 #Flag to enable System SDK Requirements.
 #All vendor APK will be compiled against system_current API set.
-BOARD_SYSTEMSDK_VERSIONS:=29
+BOARD_SYSTEMSDK_VERSIONS:=30
 BOARD_VNDK_VERSION:= current
 BUILD_BROKEN_PREBUILT_ELF_FILES := true
 BUILD_BROKEN_DUP_RULES := true
