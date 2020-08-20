@@ -10,7 +10,7 @@ endif
 
 # Enable Dynamic partition and set API level to 29
 BOARD_DYNAMIC_PARTITION_ENABLE := true
-PRODUCT_SHIPPING_API_LEVEL := 29
+PRODUCT_SHIPPING_API_LEVEL := 30
 # f2fs utilities
 PRODUCT_PACKAGES += \
  sg_write_buffer \
@@ -283,6 +283,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 #Enable Light AIDL HAL
 PRODUCT_PACKAGES += android.hardware.lights-service.qti
 
+# Enable incremental FS feature
+PRODUCT_PROPERTY_OVERRIDES += ro.incremental.enable=1
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
