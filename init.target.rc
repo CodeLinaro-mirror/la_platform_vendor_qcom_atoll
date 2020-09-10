@@ -52,7 +52,7 @@ on early-fs
 
 on fs
     start hwservicemanager
-    mount_all /vendor/etc/fstab.qcom --early
+    mount_all --early
     chown root system /mnt/vendor/persist
     chmod 0771 /mnt/vendor/persist
     restorecon_recursive /mnt/vendor/persist
@@ -66,7 +66,7 @@ on post-fs
 on late-fs
     wait_for_prop hwservicemanager.ready true
     exec_start wait_for_keymaster
-    mount_all /vendor/etc/fstab.qcom --late
+    mount_all --late
 
 service sec_nvm /vendor/bin/sec_nvm
     class core
@@ -86,6 +86,7 @@ on post-fs-data
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
 on boot
+    write /dev/cpuset/audio-app/cpus 1-2
     chown system system /sys/kernel/hbtp/display_pwr
     start rmt_storage
     start rfs_access
